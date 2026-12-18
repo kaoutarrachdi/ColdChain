@@ -1,0 +1,11 @@
+# Problèmes et travaux restants
+
+1. **BLOQUÉE — validation runtime** : démarrer Docker Desktop puis valider Compose global, healthchecks, Airflow, Kafka/MinIO, jobs Spark, PostgreSQL, dashboard et alertes; aucune preuve E2E n'est encore produite.
+2. **PARTIELLE — réentraînement** : vérifier les chemins S3 de rapports Spark, la comparaison de métriques, la copie atomique/versionnée et le rollback sur MinIO réel. Le promoteur échoue fermé si le rapport incumbent manque.
+3. **PARTIELLE — backfill incidents** : un rebuild batch depuis Silver et IDs stables est ajouté; vérifier sa cohérence avec les sorties streaming sur une vraie période et la sémantique de fermeture aux bornes.
+4. **PARTIELLE — ML** : performance actuelle 92,86 % accuracy sur synthétique; split chronologique avec véhicules qui se recouvrent, pas de test réel ni de généralisation hors flotte. Pas de revendication >95 %.
+5. **PARTIELLE — email et alertes externes** : renseigner la connexion SMTP et le destinataire Airflow; configurer un contact point et une policy Grafana pour les notifications hors UI.
+6. **SÉCURITÉ** : remplacer toutes les valeurs d'exemple dans `.env`, générer de vrais secrets, encoder les caractères réservés dans les URI, ne pas exposer les interfaces, et remplacer le socket Docker avant un déploiement partagé.
+7. **PARTIELLE — rafraîchissement du dashboard** : dashboard réel mais snapshots PostgreSQL; vérifier volume/latence acceptable sur gros Silver. Ajouter index/agrégation si les requêtes deviennent lentes.
+8. **ABSENTE — métrique trajets** : le contrat Silver ne fournit pas d'identifiant de trajet ni de règle validée de segmentation GPS. Le dashboard ne fabrique pas un nombre de trajets à partir des véhicules/jours; définir une segmentation métier avant ce panneau.
+9. **ABSENTE — comparaison risque prédit/réel** : il n'existe pas de table Gold de rapprochement des prédictions futures et incidents réalisés. La table de risque et la table d'incidents sont exposées séparément; définir une fenêtre de matching sans fuite avant comparaison.

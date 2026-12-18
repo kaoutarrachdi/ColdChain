@@ -1,0 +1,382 @@
+docker :  Container coldchain-minio-1 Running 
+Au caractère Ligne:1 : 71
++ ... coldchain'; docker compose -f docker-compose.ingestion.yml -f docker- ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container coldchain-minio-1 Runn 
+   ing :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container coldchain-minio-init-1 Starting 
+ Container coldchain-minio-init-1 Started 
+ Container coldchain-spark-student2-audit-ml-deep-run-3c6fcc4db302 Creating 
+ Container coldchain-spark-student2-audit-ml-deep-run-3c6fcc4db302 Created 
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /tmp/ivy/cache
+The jars for the packages stored in: /tmp/ivy/jars
+org.apache.hadoop#hadoop-aws added as a dependency
+com.amazonaws#aws-java-sdk-bundle added as a dependency
+org.apache.hudi#hudi-spark3.5-bundle_2.12 added as a dependency
+:: resolving dependencies :: 
+org.apache.spark#spark-submit-parent-e59bc37b-4f9c-4f17-be48-f06571924033;1.0
+	confs: [default]
+	found org.apache.hadoop#hadoop-aws;3.3.4 in central
+	found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+	found org.apache.hudi#hudi-spark3.5-bundle_2.12;0.15.0 in central
+	found org.apache.hive#hive-storage-api;2.8.1 in central
+	found org.slf4j#slf4j-api;1.7.36 in central
+:: resolution report :: resolve 295ms :: artifacts dl 12ms
+	:: modules in use:
+	com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+	org.apache.hive#hive-storage-api;2.8.1 from central in [default]
+	org.apache.hudi#hudi-spark3.5-bundle_2.12;0.15.0 from central in [default]
+	org.slf4j#slf4j-api;1.7.36 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   6   |   0   |   0   |   0   ||   6   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: 
+org.apache.spark#spark-submit-parent-e59bc37b-4f9c-4f17-be48-f06571924033
+	confs: [default]
+	0 artifacts copied, 6 already retrieved (0kB/8ms)
+26/12/08 13:30:42 WARN NativeCodeLoader: Unable to load native-hadoop library 
+for your platform... using builtin-java classes where applicable
+26/12/08 13:30:43 INFO SparkContext: Running Spark version 3.5.1
+26/12/08 13:30:43 INFO SparkContext: OS info Linux, 
+6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/08 13:30:43 INFO SparkContext: Java version 11.0.22
+26/12/08 13:30:43 INFO ResourceUtils: 
+==============================================================
+26/12/08 13:30:43 INFO ResourceUtils: No custom resources configured for 
+spark.driver.
+26/12/08 13:30:43 INFO ResourceUtils: 
+==============================================================
+26/12/08 13:30:43 INFO SparkContext: Submitted application: deep_ml_audit
+26/12/08 13:30:43 INFO ResourceProfile: Default ResourceProfile created, 
+executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , 
+memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: 
+offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: 
+cpus, amount: 1.0)
+26/12/08 13:30:43 INFO ResourceProfile: Limiting resource is cpu
+26/12/08 13:30:43 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/08 13:30:44 INFO SecurityManager: Changing view acls to: root
+26/12/08 13:30:44 INFO SecurityManager: Changing modify acls to: root
+26/12/08 13:30:44 INFO SecurityManager: Changing view acls groups to: 
+26/12/08 13:30:44 INFO SecurityManager: Changing modify acls groups to: 
+26/12/08 13:30:44 INFO SecurityManager: SecurityManager: authentication 
+disabled; ui acls disabled; users with view permissions: root; groups with 
+view permissions: EMPTY; users with modify permissions: root; groups with 
+modify permissions: EMPTY
+26/12/08 13:30:44 INFO Utils: Successfully started service 'sparkDriver' on 
+port 36317.
+26/12/08 13:30:44 INFO SparkEnv: Registering MapOutputTracker
+26/12/08 13:30:44 INFO SparkEnv: Registering BlockManagerMaster
+26/12/08 13:30:44 INFO BlockManagerMasterEndpoint: Using 
+org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/08 13:30:44 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint 
+up
+26/12/08 13:30:44 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/08 13:30:44 INFO DiskBlockManager: Created local directory at 
+/tmp/blockmgr-69eb5334-ab3d-43d5-9664-58ca2f5a3adf
+26/12/08 13:30:44 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/08 13:30:44 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/08 13:30:44 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/08 13:30:44 INFO Utils: Successfully started service 'SparkUI' on port 
+4040.
+26/12/08 13:30:44 INFO SparkContext: Added JAR 
+file:///tmp/ivy/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at 
+spark://70b5437b20bf:36317/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with 
+timestamp 1796736643903
+26/12/08 13:30:44 INFO SparkContext: Added JAR 
+file:///tmp/ivy/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at 
+spark://70b5437b20bf:36317/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar 
+with timestamp 1796736643903
+26/12/08 13:30:44 INFO SparkContext: Added JAR 
+file:///tmp/ivy/jars/org.apache.hudi_hudi-spark3.5-bundle_2.12-0.15.0.jar at sp
+ark://70b5437b20bf:36317/jars/org.apache.hudi_hudi-spark3.5-bundle_2.12-0.15.0.
+jar with timestamp 1796736643903
+26/12/08 13:30:44 INFO SparkContext: Added JAR 
+file:///tmp/ivy/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spa
+rk://70b5437b20bf:36317/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.ja
+r with timestamp 1796736643903
+26/12/08 13:30:44 INFO SparkContext: Added JAR 
+file:///tmp/ivy/jars/org.apache.hive_hive-storage-api-2.8.1.jar at 
+spark://70b5437b20bf:36317/jars/org.apache.hive_hive-storage-api-2.8.1.jar 
+with timestamp 1796736643903
+26/12/08 13:30:44 INFO SparkContext: Added JAR 
+file:///tmp/ivy/jars/org.slf4j_slf4j-api-1.7.36.jar at 
+spark://70b5437b20bf:36317/jars/org.slf4j_slf4j-api-1.7.36.jar with timestamp 
+1796736643903
+26/12/08 13:30:44 INFO SparkContext: Added file 
+file:///tmp/ivy/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at 
+file:///tmp/ivy/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 
+1796736643903
+26/12/08 13:30:44 INFO Utils: Copying 
+/tmp/ivy/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/spark-e3eaf6e2-268
+c-4b7c-a604-3e24f0f2324b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/org.apa
+che.hadoop_hadoop-aws-3.3.4.jar
+26/12/08 13:30:44 INFO SparkContext: Added file 
+file:///tmp/ivy/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at 
+file:///tmp/ivy/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with 
+timestamp 1796736643903
+26/12/08 13:30:44 INFO Utils: Copying 
+/tmp/ivy/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-e3ea
+f6e2-268c-4b7c-a604-3e24f0f2324b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf
+/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
+26/12/08 13:30:44 INFO SparkContext: Added file 
+file:///tmp/ivy/jars/org.apache.hudi_hudi-spark3.5-bundle_2.12-0.15.0.jar at 
+file:///tmp/ivy/jars/org.apache.hudi_hudi-spark3.5-bundle_2.12-0.15.0.jar with 
+timestamp 1796736643903
+26/12/08 13:30:44 INFO Utils: Copying 
+/tmp/ivy/jars/org.apache.hudi_hudi-spark3.5-bundle_2.12-0.15.0.jar to /tmp/spar
+k-e3eaf6e2-268c-4b7c-a604-3e24f0f2324b/userFiles-15cc5101-e54e-4a65-acbf-4f71fb
+ba42cf/org.apache.hudi_hudi-spark3.5-bundle_2.12-0.15.0.jar
+26/12/08 13:30:45 INFO SparkContext: Added file 
+file:///tmp/ivy/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at 
+file:///tmp/ivy/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with 
+timestamp 1796736643903
+26/12/08 13:30:45 INFO Utils: Copying 
+/tmp/ivy/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark
+-e3eaf6e2-268c-4b7c-a604-3e24f0f2324b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbb
+a42cf/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
+26/12/08 13:30:45 INFO SparkContext: Added file 
+file:///tmp/ivy/jars/org.apache.hive_hive-storage-api-2.8.1.jar at 
+file:///tmp/ivy/jars/org.apache.hive_hive-storage-api-2.8.1.jar with timestamp 
+1796736643903
+26/12/08 13:30:45 INFO Utils: Copying 
+/tmp/ivy/jars/org.apache.hive_hive-storage-api-2.8.1.jar to /tmp/spark-e3eaf6e2
+-268c-4b7c-a604-3e24f0f2324b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/org
+.apache.hive_hive-storage-api-2.8.1.jar
+26/12/08 13:30:45 INFO SparkContext: Added file 
+file:///tmp/ivy/jars/org.slf4j_slf4j-api-1.7.36.jar at 
+file:///tmp/ivy/jars/org.slf4j_slf4j-api-1.7.36.jar with timestamp 
+1796736643903
+26/12/08 13:30:45 INFO Utils: Copying 
+/tmp/ivy/jars/org.slf4j_slf4j-api-1.7.36.jar to /tmp/spark-e3eaf6e2-268c-4b7c-a
+604-3e24f0f2324b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/org.slf4j_slf4j
+-api-1.7.36.jar
+26/12/08 13:30:45 INFO Executor: Starting executor ID driver on host 
+70b5437b20bf
+26/12/08 13:30:45 INFO Executor: OS info Linux, 
+6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/08 13:30:45 INFO Executor: Java version 11.0.22
+26/12/08 13:30:45 INFO Executor: Starting executor with user classpath 
+(userClassPathFirst = false): ''
+26/12/08 13:30:45 INFO Executor: Created or updated repl class loader 
+org.apache.spark.util.MutableURLClassLoader@abbdde9 for default.
+26/12/08 13:30:45 INFO Executor: Fetching 
+file:///tmp/ivy/jars/org.slf4j_slf4j-api-1.7.36.jar with timestamp 
+1796736643903
+26/12/08 13:30:45 INFO Utils: /tmp/ivy/jars/org.slf4j_slf4j-api-1.7.36.jar has 
+been previously copied to /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f2324b/userF
+iles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/org.slf4j_slf4j-api-1.7.36.jar
+26/12/08 13:30:45 INFO Executor: Fetching 
+file:///tmp/ivy/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 
+1796736643903
+26/12/08 13:30:45 INFO Utils: 
+/tmp/ivy/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar has been previously 
+copied to /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f2324b/userFiles-15cc5101-e5
+4e-4a65-acbf-4f71fbba42cf/org.apache.hadoop_hadoop-aws-3.3.4.jar
+26/12/08 13:30:45 INFO Executor: Fetching 
+file:///tmp/ivy/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with 
+timestamp 1796736643903
+26/12/08 13:30:45 INFO Utils: 
+/tmp/ivy/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar has been 
+previously copied to /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f2324b/userFiles-
+15cc5101-e54e-4a65-acbf-4f71fbba42cf/com.amazonaws_aws-java-sdk-bundle-1.12.262
+.jar
+26/12/08 13:30:45 INFO Executor: Fetching 
+file:///tmp/ivy/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with 
+timestamp 1796736643903
+26/12/08 13:30:45 INFO Utils: 
+/tmp/ivy/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar has been 
+previously copied to /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f2324b/userFiles-
+15cc5101-e54e-4a65-acbf-4f71fbba42cf/org.wildfly.openssl_wildfly-openssl-1.0.7.
+Final.jar
+26/12/08 13:30:45 INFO Executor: Fetching 
+file:///tmp/ivy/jars/org.apache.hive_hive-storage-api-2.8.1.jar with timestamp 
+1796736643903
+26/12/08 13:30:45 INFO Utils: 
+/tmp/ivy/jars/org.apache.hive_hive-storage-api-2.8.1.jar has been previously 
+copied to /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f2324b/userFiles-15cc5101-e5
+4e-4a65-acbf-4f71fbba42cf/org.apache.hive_hive-storage-api-2.8.1.jar
+26/12/08 13:30:45 INFO Executor: Fetching 
+file:///tmp/ivy/jars/org.apache.hudi_hudi-spark3.5-bundle_2.12-0.15.0.jar with 
+timestamp 1796736643903
+26/12/08 13:30:45 INFO Utils: 
+/tmp/ivy/jars/org.apache.hudi_hudi-spark3.5-bundle_2.12-0.15.0.jar has been 
+previously copied to /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f2324b/userFiles-
+15cc5101-e54e-4a65-acbf-4f71fbba42cf/org.apache.hudi_hudi-spark3.5-bundle_2.12-
+0.15.0.jar
+26/12/08 13:30:45 INFO Executor: Fetching 
+spark://70b5437b20bf:36317/jars/org.slf4j_slf4j-api-1.7.36.jar with timestamp 
+1796736643903
+26/12/08 13:30:45 INFO TransportClientFactory: Successfully created connection 
+to 70b5437b20bf/172.19.0.5:36317 after 25 ms (0 ms spent in bootstraps)
+26/12/08 13:30:45 INFO Utils: Fetching 
+spark://70b5437b20bf:36317/jars/org.slf4j_slf4j-api-1.7.36.jar to /tmp/spark-e3
+eaf6e2-268c-4b7c-a604-3e24f0f2324b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42
+cf/fetchFileTemp4049321676549088207.tmp
+26/12/08 13:30:45 INFO Utils: /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f2324b/u
+serFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/fetchFileTemp4049321676549088207.
+tmp has been previously copied to /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f232
+4b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/org.slf4j_slf4j-api-1.7.36.ja
+r
+26/12/08 13:30:45 INFO Executor: Adding file:/tmp/spark-e3eaf6e2-268c-4b7c-a604
+-3e24f0f2324b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/org.slf4j_slf4j-ap
+i-1.7.36.jar to class loader default
+26/12/08 13:30:45 INFO Executor: Fetching 
+spark://70b5437b20bf:36317/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar 
+with timestamp 1796736643903
+26/12/08 13:30:45 INFO Utils: Fetching 
+spark://70b5437b20bf:36317/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar 
+to /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f2324b/userFiles-15cc5101-e54e-4a65
+-acbf-4f71fbba42cf/fetchFileTemp17348519651269180522.tmp
+26/12/08 13:30:48 INFO Utils: /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f2324b/u
+serFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/fetchFileTemp17348519651269180522
+.tmp has been previously copied to /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f23
+24b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/com.amazonaws_aws-java-sdk-b
+undle-1.12.262.jar
+26/12/08 13:30:48 INFO Executor: Adding file:/tmp/spark-e3eaf6e2-268c-4b7c-a604
+-3e24f0f2324b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/com.amazonaws_aws-
+java-sdk-bundle-1.12.262.jar to class loader default
+26/12/08 13:30:48 INFO Executor: Fetching spark://70b5437b20bf:36317/jars/org.a
+pache.hudi_hudi-spark3.5-bundle_2.12-0.15.0.jar with timestamp 1796736643903
+26/12/08 13:30:48 INFO Utils: Fetching spark://70b5437b20bf:36317/jars/org.apac
+he.hudi_hudi-spark3.5-bundle_2.12-0.15.0.jar to /tmp/spark-e3eaf6e2-268c-4b7c-a
+604-3e24f0f2324b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/fetchFileTemp11
+53977411658122613.tmp
+26/12/08 13:30:49 INFO Utils: /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f2324b/u
+serFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/fetchFileTemp1153977411658122613.
+tmp has been previously copied to /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f232
+4b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/org.apache.hudi_hudi-spark3.5
+-bundle_2.12-0.15.0.jar
+26/12/08 13:30:49 INFO Executor: Adding file:/tmp/spark-e3eaf6e2-268c-4b7c-a604
+-3e24f0f2324b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/org.apache.hudi_hu
+di-spark3.5-bundle_2.12-0.15.0.jar to class loader default
+26/12/08 13:30:49 INFO Executor: Fetching 
+spark://70b5437b20bf:36317/jars/org.apache.hive_hive-storage-api-2.8.1.jar 
+with timestamp 1796736643903
+26/12/08 13:30:49 INFO Utils: Fetching 
+spark://70b5437b20bf:36317/jars/org.apache.hive_hive-storage-api-2.8.1.jar to /
+tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f2324b/userFiles-15cc5101-e54e-4a65-acb
+f-4f71fbba42cf/fetchFileTemp3716972410415265865.tmp
+26/12/08 13:30:49 INFO Utils: /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f2324b/u
+serFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/fetchFileTemp3716972410415265865.
+tmp has been previously copied to /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f232
+4b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/org.apache.hive_hive-storage-
+api-2.8.1.jar
+26/12/08 13:30:49 INFO Executor: Adding file:/tmp/spark-e3eaf6e2-268c-4b7c-a604
+-3e24f0f2324b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/org.apache.hive_hi
+ve-storage-api-2.8.1.jar to class loader default
+26/12/08 13:30:49 INFO Executor: Fetching spark://70b5437b20bf:36317/jars/org.w
+ildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1796736643903
+26/12/08 13:30:49 INFO Utils: Fetching spark://70b5437b20bf:36317/jars/org.wild
+fly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark-e3eaf6e2-268c-4b7c-a6
+04-3e24f0f2324b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/fetchFileTemp117
+15115786911430816.tmp
+26/12/08 13:30:49 INFO Utils: /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f2324b/u
+serFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/fetchFileTemp11715115786911430816
+.tmp has been previously copied to /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f23
+24b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/org.wildfly.openssl_wildfly-
+openssl-1.0.7.Final.jar
+26/12/08 13:30:49 INFO Executor: Adding file:/tmp/spark-e3eaf6e2-268c-4b7c-a604
+-3e24f0f2324b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/org.wildfly.openss
+l_wildfly-openssl-1.0.7.Final.jar to class loader default
+26/12/08 13:30:49 INFO Executor: Fetching 
+spark://70b5437b20bf:36317/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with 
+timestamp 1796736643903
+26/12/08 13:30:49 INFO Utils: Fetching 
+spark://70b5437b20bf:36317/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/
+spark-e3eaf6e2-268c-4b7c-a604-3e24f0f2324b/userFiles-15cc5101-e54e-4a65-acbf-4f
+71fbba42cf/fetchFileTemp16779629790088118022.tmp
+26/12/08 13:30:49 INFO Utils: /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f2324b/u
+serFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/fetchFileTemp16779629790088118022
+.tmp has been previously copied to /tmp/spark-e3eaf6e2-268c-4b7c-a604-3e24f0f23
+24b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/org.apache.hadoop_hadoop-aws
+-3.3.4.jar
+26/12/08 13:30:49 INFO Executor: Adding file:/tmp/spark-e3eaf6e2-268c-4b7c-a604
+-3e24f0f2324b/userFiles-15cc5101-e54e-4a65-acbf-4f71fbba42cf/org.apache.hadoop_
+hadoop-aws-3.3.4.jar to class loader default
+26/12/08 13:30:49 INFO Utils: Successfully started service 
+'org.apache.spark.network.netty.NettyBlockTransferService' on port 38017.
+26/12/08 13:30:49 INFO NettyBlockTransferService: Server created on 
+70b5437b20bf:38017
+26/12/08 13:30:49 INFO BlockManager: Using 
+org.apache.spark.storage.RandomBlockReplicationPolicy for block replication 
+policy
+26/12/08 13:30:49 INFO BlockManagerMaster: Registering BlockManager 
+BlockManagerId(driver, 70b5437b20bf, 38017, None)
+26/12/08 13:30:49 INFO BlockManagerMasterEndpoint: Registering block manager 
+70b5437b20bf:38017 with 434.4 MiB RAM, BlockManagerId(driver, 70b5437b20bf, 
+38017, None)
+26/12/08 13:30:49 INFO BlockManagerMaster: Registered BlockManager 
+BlockManagerId(driver, 70b5437b20bf, 38017, None)
+26/12/08 13:30:49 INFO BlockManager: Initialized BlockManager: 
+BlockManagerId(driver, 70b5437b20bf, 38017, None)
+DEEP_ML_AUDIT
+SILVER_ROWS 168822
+DISTINCT_VEHICLES 8
+DISTINCT_DATES 9
+DATE_RANGE {'min(ts)': datetime.datetime(2026, 11, 1, 0, 0), 'max(ts)': datetime.datetime(2026, 12, 9, 9, 31, 32)}
+SILVER_DUPLICATE_KEYS 0
+NULL_COUNTS
+id_vehicule 0
+ts 0
+temperature 0
+porte_ouverte 0
+groupe_froid_actif 0
+type_produit 0
+anciennete_jours 0
+OUTLIERS_MINUS40_60 0
+SILVER_TEMPERATURE_STATS
++-----------------+------------------+--------+--------+
+|avg_temp         |std_temp          |min_temp|max_temp|
++-----------------+------------------+--------+--------+
+|-8.63405794268523|11.133542508624819|-21.15  |5.92    |
++-----------------+------------------+--------+--------+
+
+LABEL_D_PLUS_1_COUNTS
++-----+-----+
+|label|count|
++-----+-----+
+|    0|   40|
+|    1|   24|
++-----+-----+
+
+LABEL_D_PLUS_1_TRAIN_COUNTS
++-----+-----+
+|label|count|
++-----+-----+
+|    0|   20|
+|    1|   20|
++-----+-----+
+
+LABEL_D_PLUS_1_VALIDATION_COUNTS
++-----+-----+
+|label|count|
++-----+-----+
+|    0|    4|
+|    1|    4|
++-----+-----+
+
+LABEL_D_PLUS_1_TEST_COUNTS
++-----+-----+
+|label|count|
++-----+-----+
+|    0|    8|
++-----+-----+
+
+INCIDENTS_BY_TYPE
++----------------------+-----+
+|type_incident         |count|
++----------------------+-----+
+|arret_grp             |29   |
+|porte_ouverte         |37   |
+|temperature_hors_plage|59   |
++----------------------+-----+
+

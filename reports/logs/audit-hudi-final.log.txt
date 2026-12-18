@@ -1,0 +1,489 @@
+docker :  Container coldchain-minio-1 Running 
+Au caractère Ligne:1 : 1
++ docker compose -f docker-compose.ingestion.yml -f docker-compose.spar ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container coldchain-minio-1 Runn 
+   ing :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container coldchain-minio-init-1 Starting 
+ Container coldchain-minio-init-1 Started 
+ Container coldchain-spark-student2-audit-hudi-run-dbd02f31587a Creating 
+ Container coldchain-spark-student2-audit-hudi-run-dbd02f31587a Created 
+:: loading settings :: url = jar:file:/opt/spark/jars/ivy-2.5.1.jar!/org/apache/ivy/core/settings/ivysettings.xml
+Ivy Default Cache set to: /tmp/ivy/cache
+The jars for the packages stored in: /tmp/ivy/jars
+org.apache.hadoop#hadoop-aws added as a dependency
+com.amazonaws#aws-java-sdk-bundle added as a dependency
+org.apache.hudi#hudi-spark3.5-bundle_2.12 added as a dependency
+:: resolving dependencies :: 
+org.apache.spark#spark-submit-parent-0e46a258-7280-49d1-9e9e-d1905610acc0;1.0
+	confs: [default]
+	found org.apache.hadoop#hadoop-aws;3.3.4 in central
+	found com.amazonaws#aws-java-sdk-bundle;1.12.262 in central
+	found org.wildfly.openssl#wildfly-openssl;1.0.7.Final in central
+	found org.apache.hudi#hudi-spark3.5-bundle_2.12;0.15.0 in central
+	found org.apache.hive#hive-storage-api;2.8.1 in central
+	found org.slf4j#slf4j-api;1.7.36 in central
+:: resolution report :: resolve 227ms :: artifacts dl 7ms
+	:: modules in use:
+	com.amazonaws#aws-java-sdk-bundle;1.12.262 from central in [default]
+	org.apache.hadoop#hadoop-aws;3.3.4 from central in [default]
+	org.apache.hive#hive-storage-api;2.8.1 from central in [default]
+	org.apache.hudi#hudi-spark3.5-bundle_2.12;0.15.0 from central in [default]
+	org.slf4j#slf4j-api;1.7.36 from central in [default]
+	org.wildfly.openssl#wildfly-openssl;1.0.7.Final from central in [default]
+	---------------------------------------------------------------------
+	|                  |            modules            ||   artifacts   |
+	|       conf       | number| search|dwnlded|evicted|| number|dwnlded|
+	---------------------------------------------------------------------
+	|      default     |   6   |   0   |   0   |   0   ||   6   |   0   |
+	---------------------------------------------------------------------
+:: retrieving :: 
+org.apache.spark#spark-submit-parent-0e46a258-7280-49d1-9e9e-d1905610acc0
+	confs: [default]
+	0 artifacts copied, 6 already retrieved (0kB/9ms)
+26/12/08 10:11:14 WARN NativeCodeLoader: Unable to load native-hadoop library 
+for your platform... using builtin-java classes where applicable
+26/12/08 10:11:16 INFO SparkContext: Running Spark version 3.5.1
+26/12/08 10:11:16 INFO SparkContext: OS info Linux, 
+6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/08 10:11:16 INFO SparkContext: Java version 11.0.22
+26/12/08 10:11:16 INFO ResourceUtils: 
+==============================================================
+26/12/08 10:11:16 INFO ResourceUtils: No custom resources configured for 
+spark.driver.
+26/12/08 10:11:16 INFO ResourceUtils: 
+==============================================================
+26/12/08 10:11:16 INFO SparkContext: Submitted application: audit_hudi_student2
+26/12/08 10:11:16 INFO ResourceProfile: Default ResourceProfile created, 
+executor resources: Map(cores -> name: cores, amount: 1, script: , vendor: , 
+memory -> name: memory, amount: 1024, script: , vendor: , offHeap -> name: 
+offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: 
+cpus, amount: 1.0)
+26/12/08 10:11:16 INFO ResourceProfile: Limiting resource is cpu
+26/12/08 10:11:16 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/12/08 10:11:16 INFO SecurityManager: Changing view acls to: root
+26/12/08 10:11:16 INFO SecurityManager: Changing modify acls to: root
+26/12/08 10:11:16 INFO SecurityManager: Changing view acls groups to: 
+26/12/08 10:11:16 INFO SecurityManager: Changing modify acls groups to: 
+26/12/08 10:11:16 INFO SecurityManager: SecurityManager: authentication 
+disabled; ui acls disabled; users with view permissions: root; groups with 
+view permissions: EMPTY; users with modify permissions: root; groups with 
+modify permissions: EMPTY
+26/12/08 10:11:16 INFO Utils: Successfully started service 'sparkDriver' on 
+port 43065.
+26/12/08 10:11:16 INFO SparkEnv: Registering MapOutputTracker
+26/12/08 10:11:17 INFO SparkEnv: Registering BlockManagerMaster
+26/12/08 10:11:17 INFO BlockManagerMasterEndpoint: Using 
+org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/12/08 10:11:17 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint 
+up
+26/12/08 10:11:17 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/12/08 10:11:17 INFO DiskBlockManager: Created local directory at 
+/tmp/blockmgr-9a6a8982-f7eb-4751-a6db-0ff10335e5ae
+26/12/08 10:11:17 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/12/08 10:11:17 INFO SparkEnv: Registering OutputCommitCoordinator
+26/12/08 10:11:17 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/12/08 10:11:17 INFO Utils: Successfully started service 'SparkUI' on port 
+4040.
+26/12/08 10:11:17 INFO SparkContext: Added JAR 
+file:///tmp/ivy/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at 
+spark://954603836b55:43065/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with 
+timestamp 1796724676505
+26/12/08 10:11:17 INFO SparkContext: Added JAR 
+file:///tmp/ivy/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at 
+spark://954603836b55:43065/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar 
+with timestamp 1796724676505
+26/12/08 10:11:17 INFO SparkContext: Added JAR 
+file:///tmp/ivy/jars/org.apache.hudi_hudi-spark3.5-bundle_2.12-0.15.0.jar at sp
+ark://954603836b55:43065/jars/org.apache.hudi_hudi-spark3.5-bundle_2.12-0.15.0.
+jar with timestamp 1796724676505
+26/12/08 10:11:17 INFO SparkContext: Added JAR 
+file:///tmp/ivy/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at spa
+rk://954603836b55:43065/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.ja
+r with timestamp 1796724676505
+26/12/08 10:11:17 INFO SparkContext: Added JAR 
+file:///tmp/ivy/jars/org.apache.hive_hive-storage-api-2.8.1.jar at 
+spark://954603836b55:43065/jars/org.apache.hive_hive-storage-api-2.8.1.jar 
+with timestamp 1796724676505
+26/12/08 10:11:17 INFO SparkContext: Added JAR 
+file:///tmp/ivy/jars/org.slf4j_slf4j-api-1.7.36.jar at 
+spark://954603836b55:43065/jars/org.slf4j_slf4j-api-1.7.36.jar with timestamp 
+1796724676505
+26/12/08 10:11:17 INFO SparkContext: Added file 
+file:///tmp/ivy/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar at 
+file:///tmp/ivy/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 
+1796724676505
+26/12/08 10:11:17 INFO Utils: Copying 
+/tmp/ivy/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/spark-53924736-093
+b-4ca4-ba9b-1f829febf449/userFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/org.apa
+che.hadoop_hadoop-aws-3.3.4.jar
+26/12/08 10:11:17 INFO SparkContext: Added file 
+file:///tmp/ivy/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar at 
+file:///tmp/ivy/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with 
+timestamp 1796724676505
+26/12/08 10:11:17 INFO Utils: Copying 
+/tmp/ivy/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar to /tmp/spark-5392
+4736-093b-4ca4-ba9b-1f829febf449/userFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c
+/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar
+26/12/08 10:11:19 INFO SparkContext: Added file 
+file:///tmp/ivy/jars/org.apache.hudi_hudi-spark3.5-bundle_2.12-0.15.0.jar at 
+file:///tmp/ivy/jars/org.apache.hudi_hudi-spark3.5-bundle_2.12-0.15.0.jar with 
+timestamp 1796724676505
+26/12/08 10:11:19 INFO Utils: Copying 
+/tmp/ivy/jars/org.apache.hudi_hudi-spark3.5-bundle_2.12-0.15.0.jar to /tmp/spar
+k-53924736-093b-4ca4-ba9b-1f829febf449/userFiles-b119b42d-5e8a-493d-abf9-e384d3
+f2790c/org.apache.hudi_hudi-spark3.5-bundle_2.12-0.15.0.jar
+26/12/08 10:11:19 INFO SparkContext: Added file 
+file:///tmp/ivy/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar at 
+file:///tmp/ivy/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with 
+timestamp 1796724676505
+26/12/08 10:11:19 INFO Utils: Copying 
+/tmp/ivy/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark
+-53924736-093b-4ca4-ba9b-1f829febf449/userFiles-b119b42d-5e8a-493d-abf9-e384d3f
+2790c/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar
+26/12/08 10:11:19 INFO SparkContext: Added file 
+file:///tmp/ivy/jars/org.apache.hive_hive-storage-api-2.8.1.jar at 
+file:///tmp/ivy/jars/org.apache.hive_hive-storage-api-2.8.1.jar with timestamp 
+1796724676505
+26/12/08 10:11:19 INFO Utils: Copying 
+/tmp/ivy/jars/org.apache.hive_hive-storage-api-2.8.1.jar to /tmp/spark-53924736
+-093b-4ca4-ba9b-1f829febf449/userFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/org
+.apache.hive_hive-storage-api-2.8.1.jar
+26/12/08 10:11:19 INFO SparkContext: Added file 
+file:///tmp/ivy/jars/org.slf4j_slf4j-api-1.7.36.jar at 
+file:///tmp/ivy/jars/org.slf4j_slf4j-api-1.7.36.jar with timestamp 
+1796724676505
+26/12/08 10:11:19 INFO Utils: Copying 
+/tmp/ivy/jars/org.slf4j_slf4j-api-1.7.36.jar to /tmp/spark-53924736-093b-4ca4-b
+a9b-1f829febf449/userFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/org.slf4j_slf4j
+-api-1.7.36.jar
+26/12/08 10:11:19 INFO Executor: Starting executor ID driver on host 
+954603836b55
+26/12/08 10:11:19 INFO Executor: OS info Linux, 
+6.18.33.2-microsoft-standard-WSL2, amd64
+26/12/08 10:11:19 INFO Executor: Java version 11.0.22
+26/12/08 10:11:19 INFO Executor: Starting executor with user classpath 
+(userClassPathFirst = false): ''
+26/12/08 10:11:19 INFO Executor: Created or updated repl class loader 
+org.apache.spark.util.MutableURLClassLoader@5dd96262 for default.
+26/12/08 10:11:19 INFO Executor: Fetching 
+file:///tmp/ivy/jars/org.slf4j_slf4j-api-1.7.36.jar with timestamp 
+1796724676505
+26/12/08 10:11:19 INFO Utils: /tmp/ivy/jars/org.slf4j_slf4j-api-1.7.36.jar has 
+been previously copied to /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf449/userF
+iles-b119b42d-5e8a-493d-abf9-e384d3f2790c/org.slf4j_slf4j-api-1.7.36.jar
+26/12/08 10:11:19 INFO Executor: Fetching 
+file:///tmp/ivy/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with timestamp 
+1796724676505
+26/12/08 10:11:19 INFO Utils: 
+/tmp/ivy/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar has been previously 
+copied to /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf449/userFiles-b119b42d-5e
+8a-493d-abf9-e384d3f2790c/org.apache.hadoop_hadoop-aws-3.3.4.jar
+26/12/08 10:11:19 INFO Executor: Fetching 
+file:///tmp/ivy/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar with 
+timestamp 1796724676505
+26/12/08 10:11:20 INFO Utils: 
+/tmp/ivy/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar has been 
+previously copied to /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf449/userFiles-
+b119b42d-5e8a-493d-abf9-e384d3f2790c/com.amazonaws_aws-java-sdk-bundle-1.12.262
+.jar
+26/12/08 10:11:20 INFO Executor: Fetching 
+file:///tmp/ivy/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar with 
+timestamp 1796724676505
+26/12/08 10:11:20 INFO Utils: 
+/tmp/ivy/jars/org.wildfly.openssl_wildfly-openssl-1.0.7.Final.jar has been 
+previously copied to /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf449/userFiles-
+b119b42d-5e8a-493d-abf9-e384d3f2790c/org.wildfly.openssl_wildfly-openssl-1.0.7.
+Final.jar
+26/12/08 10:11:20 INFO Executor: Fetching 
+file:///tmp/ivy/jars/org.apache.hive_hive-storage-api-2.8.1.jar with timestamp 
+1796724676505
+26/12/08 10:11:20 INFO Utils: 
+/tmp/ivy/jars/org.apache.hive_hive-storage-api-2.8.1.jar has been previously 
+copied to /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf449/userFiles-b119b42d-5e
+8a-493d-abf9-e384d3f2790c/org.apache.hive_hive-storage-api-2.8.1.jar
+26/12/08 10:11:20 INFO Executor: Fetching 
+file:///tmp/ivy/jars/org.apache.hudi_hudi-spark3.5-bundle_2.12-0.15.0.jar with 
+timestamp 1796724676505
+26/12/08 10:11:20 INFO Utils: 
+/tmp/ivy/jars/org.apache.hudi_hudi-spark3.5-bundle_2.12-0.15.0.jar has been 
+previously copied to /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf449/userFiles-
+b119b42d-5e8a-493d-abf9-e384d3f2790c/org.apache.hudi_hudi-spark3.5-bundle_2.12-
+0.15.0.jar
+26/12/08 10:11:20 INFO Executor: Fetching spark://954603836b55:43065/jars/org.w
+ildfly.openssl_wildfly-openssl-1.0.7.Final.jar with timestamp 1796724676505
+26/12/08 10:11:20 INFO TransportClientFactory: Successfully created connection 
+to 954603836b55/172.19.0.7:43065 after 37 ms (0 ms spent in bootstraps)
+26/12/08 10:11:20 INFO Utils: Fetching spark://954603836b55:43065/jars/org.wild
+fly.openssl_wildfly-openssl-1.0.7.Final.jar to /tmp/spark-53924736-093b-4ca4-ba
+9b-1f829febf449/userFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/fetchFileTemp171
+49005569850503673.tmp
+26/12/08 10:11:20 INFO Utils: /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf449/u
+serFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/fetchFileTemp17149005569850503673
+.tmp has been previously copied to /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf
+449/userFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/org.wildfly.openssl_wildfly-
+openssl-1.0.7.Final.jar
+26/12/08 10:11:20 INFO Executor: Adding file:/tmp/spark-53924736-093b-4ca4-ba9b
+-1f829febf449/userFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/org.wildfly.openss
+l_wildfly-openssl-1.0.7.Final.jar to class loader default
+26/12/08 10:11:20 INFO Executor: Fetching spark://954603836b55:43065/jars/org.a
+pache.hudi_hudi-spark3.5-bundle_2.12-0.15.0.jar with timestamp 1796724676505
+26/12/08 10:11:20 INFO Utils: Fetching spark://954603836b55:43065/jars/org.apac
+he.hudi_hudi-spark3.5-bundle_2.12-0.15.0.jar to /tmp/spark-53924736-093b-4ca4-b
+a9b-1f829febf449/userFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/fetchFileTemp12
+733520153337033477.tmp
+26/12/08 10:11:21 INFO Utils: /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf449/u
+serFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/fetchFileTemp12733520153337033477
+.tmp has been previously copied to /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf
+449/userFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/org.apache.hudi_hudi-spark3.
+5-bundle_2.12-0.15.0.jar
+26/12/08 10:11:21 INFO Executor: Adding file:/tmp/spark-53924736-093b-4ca4-ba9b
+-1f829febf449/userFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/org.apache.hudi_hu
+di-spark3.5-bundle_2.12-0.15.0.jar to class loader default
+26/12/08 10:11:21 INFO Executor: Fetching 
+spark://954603836b55:43065/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar with 
+timestamp 1796724676505
+26/12/08 10:11:21 INFO Utils: Fetching 
+spark://954603836b55:43065/jars/org.apache.hadoop_hadoop-aws-3.3.4.jar to /tmp/
+spark-53924736-093b-4ca4-ba9b-1f829febf449/userFiles-b119b42d-5e8a-493d-abf9-e3
+84d3f2790c/fetchFileTemp3962630413058974943.tmp
+26/12/08 10:11:21 INFO Utils: /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf449/u
+serFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/fetchFileTemp3962630413058974943.
+tmp has been previously copied to /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf4
+49/userFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/org.apache.hadoop_hadoop-aws-
+3.3.4.jar
+26/12/08 10:11:21 INFO Executor: Adding file:/tmp/spark-53924736-093b-4ca4-ba9b
+-1f829febf449/userFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/org.apache.hadoop_
+hadoop-aws-3.3.4.jar to class loader default
+26/12/08 10:11:21 INFO Executor: Fetching 
+spark://954603836b55:43065/jars/org.slf4j_slf4j-api-1.7.36.jar with timestamp 
+1796724676505
+26/12/08 10:11:21 INFO Utils: Fetching 
+spark://954603836b55:43065/jars/org.slf4j_slf4j-api-1.7.36.jar to /tmp/spark-53
+924736-093b-4ca4-ba9b-1f829febf449/userFiles-b119b42d-5e8a-493d-abf9-e384d3f279
+0c/fetchFileTemp5213627205978946434.tmp
+26/12/08 10:11:21 INFO Utils: /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf449/u
+serFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/fetchFileTemp5213627205978946434.
+tmp has been previously copied to /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf4
+49/userFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/org.slf4j_slf4j-api-1.7.36.ja
+r
+26/12/08 10:11:21 INFO Executor: Adding file:/tmp/spark-53924736-093b-4ca4-ba9b
+-1f829febf449/userFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/org.slf4j_slf4j-ap
+i-1.7.36.jar to class loader default
+26/12/08 10:11:21 INFO Executor: Fetching 
+spark://954603836b55:43065/jars/org.apache.hive_hive-storage-api-2.8.1.jar 
+with timestamp 1796724676505
+26/12/08 10:11:21 INFO Utils: Fetching 
+spark://954603836b55:43065/jars/org.apache.hive_hive-storage-api-2.8.1.jar to /
+tmp/spark-53924736-093b-4ca4-ba9b-1f829febf449/userFiles-b119b42d-5e8a-493d-abf
+9-e384d3f2790c/fetchFileTemp13989022503547087154.tmp
+26/12/08 10:11:21 INFO Utils: /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf449/u
+serFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/fetchFileTemp13989022503547087154
+.tmp has been previously copied to /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf
+449/userFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/org.apache.hive_hive-storage
+-api-2.8.1.jar
+26/12/08 10:11:21 INFO Executor: Adding file:/tmp/spark-53924736-093b-4ca4-ba9b
+-1f829febf449/userFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/org.apache.hive_hi
+ve-storage-api-2.8.1.jar to class loader default
+26/12/08 10:11:21 INFO Executor: Fetching 
+spark://954603836b55:43065/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar 
+with timestamp 1796724676505
+26/12/08 10:11:21 INFO Utils: Fetching 
+spark://954603836b55:43065/jars/com.amazonaws_aws-java-sdk-bundle-1.12.262.jar 
+to /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf449/userFiles-b119b42d-5e8a-493d
+-abf9-e384d3f2790c/fetchFileTemp15301774076425689193.tmp
+26/12/08 10:11:23 INFO Utils: /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf449/u
+serFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/fetchFileTemp15301774076425689193
+.tmp has been previously copied to /tmp/spark-53924736-093b-4ca4-ba9b-1f829febf
+449/userFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/com.amazonaws_aws-java-sdk-b
+undle-1.12.262.jar
+26/12/08 10:11:24 INFO Executor: Adding file:/tmp/spark-53924736-093b-4ca4-ba9b
+-1f829febf449/userFiles-b119b42d-5e8a-493d-abf9-e384d3f2790c/com.amazonaws_aws-
+java-sdk-bundle-1.12.262.jar to class loader default
+26/12/08 10:11:24 INFO Utils: Successfully started service 
+'org.apache.spark.network.netty.NettyBlockTransferService' on port 34795.
+26/12/08 10:11:24 INFO NettyBlockTransferService: Server created on 
+954603836b55:34795
+26/12/08 10:11:24 INFO BlockManager: Using 
+org.apache.spark.storage.RandomBlockReplicationPolicy for block replication 
+policy
+26/12/08 10:11:24 INFO BlockManagerMaster: Registering BlockManager 
+BlockManagerId(driver, 954603836b55, 34795, None)
+26/12/08 10:11:24 INFO BlockManagerMasterEndpoint: Registering block manager 
+954603836b55:34795 with 434.4 MiB RAM, BlockManagerId(driver, 954603836b55, 
+34795, None)
+26/12/08 10:11:24 INFO BlockManagerMaster: Registered BlockManager 
+BlockManagerId(driver, 954603836b55, 34795, None)
+26/12/08 10:11:24 INFO BlockManager: Initialized BlockManager: 
+BlockManagerId(driver, 954603836b55, 34795, None)
+==============================================================================
+TABLE silver_mesures
+SCHEMA:
+root
+ |-- _hoodie_commit_time: string (nullable = true)
+ |-- _hoodie_commit_seqno: string (nullable = true)
+ |-- _hoodie_record_key: string (nullable = true)
+ |-- _hoodie_partition_path: string (nullable = true)
+ |-- _hoodie_file_name: string (nullable = true)
+ |-- id_vehicule: string (nullable = true)
+ |-- ts: timestamp (nullable = true)
+ |-- msg_id: string (nullable = true)
+ |-- temperature: double (nullable = true)
+ |-- porte_ouverte: boolean (nullable = true)
+ |-- groupe_froid_actif: boolean (nullable = true)
+ |-- lat: double (nullable = true)
+ |-- lon: double (nullable = true)
+ |-- type_produit: string (nullable = true)
+ |-- anciennete_jours: integer (nullable = true)
+ |-- t_min: double (nullable = false)
+ |-- t_max: double (nullable = false)
+ |-- hors_plage: boolean (nullable = true)
+ |-- ingest_ts: timestamp (nullable = false)
+ |-- date: date (nullable = true)
+
+ROWS: 160462
+DISTINCT_BUSINESS_KEYS: 160462
+DUPLICATE_BUSINESS_KEYS: 0
+PARTITIONS: [datetime.date(2026, 11, 1), datetime.date(2026, 11, 2), datetime.date(2026, 11, 3), datetime.date(2026, 11, 4), datetime.date(2026, 11, 5), datetime.date(2026, 11, 6), datetime.date(2026, 11, 7)]
++-----------+---+---+
+|id_vehicule|ts |n  |
++-----------+---+---+
++-----------+---+---+
+
++-------------------+-------------------------+------------------------------------+----------------------+------------------------------------------------------------------------+-----------+-------------------+-----------------+-----------+-------------+------------------+--------+---------+------------+----------------+-----+-----+----------+----------------------+----------+
+|_hoodie_commit_time|_hoodie_commit_seqno     |_hoodie_record_key                  |_hoodie_partition_path|_hoodie_file_name                                                       |id_vehicule|ts                 |msg_id           |temperature|porte_ouverte|groupe_froid_actif|lat     |lon      |type_produit|anciennete_jours|t_min|t_max|hors_plage|ingest_ts             |date      |
++-------------------+-------------------------+------------------------------------+----------------------+------------------------------------------------------------------------+-----------+-------------------+-----------------+-----------+-------------+------------------+--------+---------+------------+----------------+-----+-----+----------+----------------------+----------+
+|20261208092408373  |20261208092408373_5_10316|id_vehicule:V001,ts:1793491200000000|date=2026-11-01       |4a53931c-78fa-4a56-9310-038e1bd37d7f-0_5-38-55_20261208092408373.parquet|V001       |2026-11-01 00:00:00|V001-1793491200-0|1.9        |false        |true              |39.99386|116.27289|frais       |1330            |0.0  |4.0  |false     |2026-12-07 16:40:19.16|2026-11-01|
+|20261208092408373  |20261208092408373_5_16739|id_vehicule:V001,ts:1793491230000000|date=2026-11-01       |4a53931c-78fa-4a56-9310-038e1bd37d7f-0_5-38-55_20261208092408373.parquet|V001       |2026-11-01 00:00:30|V001-1793491230-1|2.16       |false        |true              |39.99369|116.27326|frais       |1330            |0.0  |4.0  |false     |2026-12-07 16:40:19.16|2026-11-01|
+|20261208092408373  |20261208092408373_5_8578 |id_vehicule:V001,ts:1793491260000000|date=2026-11-01       |4a53931c-78fa-4a56-9310-038e1bd37d7f-0_5-38-55_20261208092408373.parquet|V001       |2026-11-01 00:01:00|V001-1793491260-2|2.02       |false        |true              |39.99358|116.27364|frais       |1330            |0.0  |4.0  |false     |2026-12-07 16:40:19.16|2026-11-01|
+|20261208092408373  |20261208092408373_5_18822|id_vehicule:V001,ts:1793491290000000|date=2026-11-01       |4a53931c-78fa-4a56-9310-038e1bd37d7f-0_5-38-55_20261208092408373.parquet|V001       |2026-11-01 00:01:30|V001-1793491290-3|2.03       |false        |true              |39.99357|116.27404|frais       |1330            |0.0  |4.0  |false     |2026-12-07 16:40:19.16|2026-11-01|
+|20261208092408373  |20261208092408373_5_11566|id_vehicule:V001,ts:1793491320000000|date=2026-11-01       |4a53931c-78fa-4a56-9310-038e1bd37d7f-0_5-38-55_20261208092408373.parquet|V001       |2026-11-01 00:02:00|V001-1793491320-4|2.05       |false        |true              |39.99351|116.27443|frais       |1330            |0.0  |4.0  |false     |2026-12-07 16:40:19.16|2026-11-01|
++-------------------+-------------------------+------------------------------------+----------------------+------------------------------------------------------------------------+-----------+-------------------+-----------------+-----------+-------------+------------------+--------+---------+------------+----------------+-----+-----+----------+----------------------+----------+
+only showing top 5 rows
+
+==============================================================================
+TABLE gold_incidents_trajet
+SCHEMA:
+root
+ |-- _hoodie_commit_time: string (nullable = true)
+ |-- _hoodie_commit_seqno: string (nullable = true)
+ |-- _hoodie_record_key: string (nullable = true)
+ |-- _hoodie_partition_path: string (nullable = true)
+ |-- _hoodie_file_name: string (nullable = true)
+ |-- date_debut: timestamp (nullable = true)
+ |-- date_fin: timestamp (nullable = true)
+ |-- duree_incident: long (nullable = true)
+ |-- id_vehicule: string (nullable = true)
+ |-- incident_id: string (nullable = true)
+ |-- latitude: double (nullable = true)
+ |-- longitude: double (nullable = true)
+ |-- statut: string (nullable = true)
+ |-- temperature_max: double (nullable = true)
+ |-- temperature_min: double (nullable = true)
+ |-- type_incident: string (nullable = true)
+ |-- updated_ts: timestamp (nullable = true)
+ |-- date: string (nullable = true)
+
+ROWS: 113
+DISTINCT_BUSINESS_KEYS: 113
+DUPLICATE_BUSINESS_KEYS: 0
+PARTITIONS: ['2026-11-01', '2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06', '2026-11-07']
++-----------+---+
+|incident_id|n  |
++-----------+---+
++-----------+---+
+
++-------------------+----------------------+------------------------+----------------------+-------------------------------------------------------------------------+-------------------+-------------------+--------------+-----------+------------------------+--------+---------+------+---------------+---------------+----------------------+-------------------+----------+
+|_hoodie_commit_time|_hoodie_commit_seqno  |_hoodie_record_key      |_hoodie_partition_path|_hoodie_file_name                                                        |date_debut         |date_fin           |duree_incident|id_vehicule|incident_id             |latitude|longitude|statut|temperature_max|temperature_min|type_incident         |updated_ts         |date      |
++-------------------+----------------------+------------------------+----------------------+-------------------------------------------------------------------------+-------------------+-------------------+--------------+-----------+------------------------+--------+---------+------+---------------+---------------+----------------------+-------------------+----------+
+|20261208092943104  |20261208092943104_0_6 |0468e40e91913ea3b6cc87c8|date=2026-11-07       |c0429c07-434c-455b-8c0e-d76d7be6a25b-0_0-69-149_20261208092943104.parquet|2026-11-07 02:40:30|2026-11-07 04:10:30|5400          |V007       |0468e40e91913ea3b6cc87c8|39.78417|116.55466|FERME |4.38           |4.38           |arret_grp             |2026-11-07 04:10:30|2026-11-07|
+|20261208092943104  |20261208092943104_5_4 |04b4fbfbc4ab9c4a9c45ebf4|date=2026-11-01       |610c9561-bfb1-44f8-8b9f-0826f6a8a77b-0_5-69-154_20261208092943104.parquet|2026-11-01 04:36:30|2026-11-01 05:37:30|3660          |V004       |04b4fbfbc4ab9c4a9c45ebf4|39.94614|116.26586|FERME |-12.34         |-17.96         |temperature_hors_plage|2026-11-01 05:37:30|2026-11-01|
+|20261208092943104  |20261208092943104_3_1 |06016e4237fb44690d87105a|date=2026-11-03       |1842b517-26c8-4d50-85b9-f9b3e213b1d7-0_3-69-152_20261208092943104.parquet|2026-11-03 05:15:00|2026-11-03 06:15:00|3600          |V004       |06016e4237fb44690d87105a|39.99532|116.37911|FERME |-12.56         |-12.56         |arret_grp             |2026-11-03 06:15:00|2026-11-03|
+|20261208092943104  |20261208092943104_0_15|0862c5ff6eaaf6f6e0333c8d|date=2026-11-07       |c0429c07-434c-455b-8c0e-d76d7be6a25b-0_0-69-149_20261208092943104.parquet|2026-11-07 05:43:30|2026-11-07 05:56:30|780           |V006       |0862c5ff6eaaf6f6e0333c8d|40.02051|116.452  |FERME |-15.88         |-15.88         |porte_ouverte         |2026-11-07 05:56:30|2026-11-07|
+|20261208092943104  |20261208092943104_3_2 |0b364945d301a5175c8ad48e|date=2026-11-03       |1842b517-26c8-4d50-85b9-f9b3e213b1d7-0_3-69-152_20261208092943104.parquet|2026-11-03 02:21:00|2026-11-03 02:34:00|780           |V006       |0b364945d301a5175c8ad48e|40.03292|116.47542|FERME |-15.89         |-17.91         |temperature_hors_plage|2026-11-03 02:34:00|2026-11-03|
++-------------------+----------------------+------------------------+----------------------+-------------------------------------------------------------------------+-------------------+-------------------+--------------+-----------+------------------------+--------+---------+------+---------------+---------------+----------------------+-------------------+----------+
+only showing top 5 rows
+
+==============================================================================
+TABLE gold_kpi_quotidien
+SCHEMA:
+root
+ |-- _hoodie_commit_time: string (nullable = true)
+ |-- _hoodie_commit_seqno: string (nullable = true)
+ |-- _hoodie_record_key: string (nullable = true)
+ |-- _hoodie_partition_path: string (nullable = true)
+ |-- _hoodie_file_name: string (nullable = true)
+ |-- id_vehicule: string (nullable = true)
+ |-- nombre_mesures: long (nullable = false)
+ |-- temperature_moyenne: double (nullable = true)
+ |-- temperature_min: double (nullable = true)
+ |-- temperature_max: double (nullable = true)
+ |-- nombre_mesures_hors_plage: long (nullable = true)
+ |-- nombre_ouvertures_portes: long (nullable = true)
+ |-- duree_depassements_secondes: long (nullable = true)
+ |-- taux_conformite: double (nullable = true)
+ |-- duree_arret_grp_secondes: long (nullable = true)
+ |-- nombre_incidents: long (nullable = false)
+ |-- duree_totale_incidents_secondes: long (nullable = false)
+ |-- updated_ts: timestamp (nullable = true)
+ |-- date: string (nullable = true)
+
+ROWS: 56
+DISTINCT_BUSINESS_KEYS: 56
+DUPLICATE_BUSINESS_KEYS: 0
+PARTITIONS: ['2026-11-01', '2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06', '2026-11-07']
++----+-----------+---+
+|date|id_vehicule|n  |
++----+-----------+---+
++----+-----------+---+
+
++-------------------+---------------------+--------------------------------+----------------------+------------------------------------------------------------------------+-----------+--------------+-------------------+---------------+---------------+-------------------------+------------------------+---------------------------+-----------------+------------------------+----------------+-------------------------------+-------------------+----------+
+|_hoodie_commit_time|_hoodie_commit_seqno |_hoodie_record_key              |_hoodie_partition_path|_hoodie_file_name                                                       |id_vehicule|nombre_mesures|temperature_moyenne|temperature_min|temperature_max|nombre_mesures_hors_plage|nombre_ouvertures_portes|duree_depassements_secondes|taux_conformite  |duree_arret_grp_secondes|nombre_incidents|duree_totale_incidents_secondes|updated_ts         |date      |
++-------------------+---------------------+--------------------------------+----------------------+------------------------------------------------------------------------+-----------+--------------+-------------------+---------------+---------------+-------------------------+------------------------+---------------------------+-----------------+------------------------+----------------+-------------------------------+-------------------+----------+
+|20261208093508203  |20261208093508203_5_6|date:2026-11-01,id_vehicule:V001|date=2026-11-01       |e3ca954d-3a26-45b6-b910-6bcd3467d9b4-0_5-30-65_20261208093508203.parquet|V001       |2866          |2.4247662247034163 |1.85           |3.75           |0                        |43                      |0                          |100.0            |0                       |0               |0                              |2026-11-01 00:00:00|2026-11-01|
+|20261208093508203  |20261208093508203_5_1|date:2026-11-01,id_vehicule:V002|date=2026-11-01       |e3ca954d-3a26-45b6-b910-6bcd3467d9b4-0_5-30-65_20261208093508203.parquet|V002       |2862          |-19.80388539482878 |-21.09         |-15.63         |62                       |108                     |1860                       |97.83368273934312|0                       |4               |3210                           |2026-11-01 00:00:00|2026-11-01|
+|20261208093508203  |20261208093508203_5_4|date:2026-11-01,id_vehicule:V003|date=2026-11-01       |e3ca954d-3a26-45b6-b910-6bcd3467d9b4-0_5-30-65_20261208093508203.parquet|V003       |2871          |2.5131487286659677 |1.79           |4.84           |75                       |25                      |2250                       |97.3876698014629 |5340                    |2               |7260                           |2026-11-01 00:00:00|2026-11-01|
+|20261208093508203  |20261208093508203_5_3|date:2026-11-01,id_vehicule:V004|date=2026-11-01       |e3ca954d-3a26-45b6-b910-6bcd3467d9b4-0_5-30-65_20261208093508203.parquet|V004       |2865          |-19.66858987783602 |-20.99         |-12.34         |122                      |26                      |3660                       |95.74171029668412|3570                    |2               |7260                           |2026-11-01 00:00:00|2026-11-01|
+|20261208093508203  |20261208093508203_5_0|date:2026-11-01,id_vehicule:V005|date=2026-11-01       |e3ca954d-3a26-45b6-b910-6bcd3467d9b4-0_5-30-65_20261208093508203.parquet|V005       |2865          |2.4493403141361263 |1.86           |3.93           |0                        |49                      |0                          |100.0            |0                       |0               |0                              |2026-11-01 00:00:00|2026-11-01|
++-------------------+---------------------+--------------------------------+----------------------+------------------------------------------------------------------------+-----------+--------------+-------------------+---------------+---------------+-------------------------+------------------------+---------------------------+-----------------+------------------------+----------------+-------------------------------+-------------------+----------+
+only showing top 5 rows
+
+==============================================================================
+TABLE gold_risque_panne
+SCHEMA:
+root
+ |-- _hoodie_commit_time: string (nullable = true)
+ |-- _hoodie_commit_seqno: string (nullable = true)
+ |-- _hoodie_record_key: string (nullable = true)
+ |-- _hoodie_partition_path: string (nullable = true)
+ |-- _hoodie_file_name: string (nullable = true)
+ |-- id_vehicule: string (nullable = true)
+ |-- score_risque: double (nullable = true)
+ |-- classe_predite: integer (nullable = true)
+ |-- niveau_risque: string (nullable = false)
+ |-- version_modele: string (nullable = false)
+ |-- updated_ts: timestamp (nullable = true)
+ |-- date_prediction: string (nullable = true)
+
+ROWS: 24
+DISTINCT_BUSINESS_KEYS: 24
+DUPLICATE_BUSINESS_KEYS: 0
+PARTITIONS: n/a
++-----------+---------------+---+
+|id_vehicule|date_prediction|n  |
++-----------+---------------+---+
++-----------+---------------+---+
+
++-------------------+---------------------+-------------------------------------------+--------------------------+--------------------------------------------------------------------------+-----------+------------+--------------+-------------+---------------------+-------------------+---------------+
+|_hoodie_commit_time|_hoodie_commit_seqno |_hoodie_record_key                         |_hoodie_partition_path    |_hoodie_file_name                                                         |id_vehicule|score_risque|classe_predite|niveau_risque|version_modele       |updated_ts         |date_prediction|
++-------------------+---------------------+-------------------------------------------+--------------------------+--------------------------------------------------------------------------+-----------+------------+--------------+-------------+---------------------+-------------------+---------------+
+|20261208094407080  |20261208094407080_0_1|id_vehicule:V001,date_prediction:2026-11-06|date_prediction=2026-11-06|a0494b2f-0fd3-4983-a196-cde52076791c-0_0-189-179_20261208094407080.parquet|V001       |0.01        |0             |FAIBLE       |risk_random_forest_v1|2026-11-06 00:00:00|2026-11-06     |
+|20261208095939461  |20261208095939461_0_1|id_vehicule:V001,date_prediction:2026-11-07|date_prediction=2026-11-07|8e639746-b1af-4a2e-92f6-22c60a4588d4-0_0-181-172_20261208095939461.parquet|V001       |0.01        |0             |FAIBLE       |risk_random_forest_v1|2026-11-06 00:00:00|2026-11-07     |
+|20261208095939461  |20261208095939461_1_6|id_vehicule:V001,date_prediction:2026-11-08|date_prediction=2026-11-08|3f5d0fd9-b6db-4229-8228-6982dbacc2d7-0_1-181-173_20261208095939461.parquet|V001       |0.01        |0             |FAIBLE       |risk_random_forest_v1|2026-11-07 00:00:00|2026-11-08     |
+|20261208094407080  |20261208094407080_0_2|id_vehicule:V002,date_prediction:2026-11-06|date_prediction=2026-11-06|a0494b2f-0fd3-4983-a196-cde52076791c-0_0-189-179_20261208094407080.parquet|V002       |0.15        |0             |FAIBLE       |risk_random_forest_v1|2026-11-06 00:00:00|2026-11-06     |
+|20261208095939461  |20261208095939461_0_0|id_vehicule:V002,date_prediction:2026-11-07|date_prediction=2026-11-07|8e639746-b1af-4a2e-92f6-22c60a4588d4-0_0-181-172_20261208095939461.parquet|V002       |0.15        |0             |FAIBLE       |risk_random_forest_v1|2026-11-06 00:00:00|2026-11-07     |
++-------------------+---------------------+-------------------------------------------+--------------------------+--------------------------------------------------------------------------+-----------+------------+--------------+-------------+---------------------+-------------------+---------------+
+only showing top 5 rows
+

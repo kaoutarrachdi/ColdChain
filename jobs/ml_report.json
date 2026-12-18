@@ -1,0 +1,299 @@
+{
+  "baseline_today_is_tomorrow": {
+    "accuracy": 0.75,
+    "confusion_matrix": [
+      [
+        12,
+        0
+      ],
+      [
+        4,
+        0
+      ]
+    ],
+    "f1": 0.0,
+    "precision": 0.0,
+    "recall": 0.0
+  },
+  "chosen_threshold": 0.07,
+  "comparison": [
+    {
+      "accuracy": 1.0,
+      "auc_pr": 1.0,
+      "auc_roc": 1.0,
+      "class_0": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "class_1": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "confusion_matrix": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "model": "random_forest_100_d8",
+      "threshold": 0.07,
+      "validation_f1": 1.0,
+      "validation_precision": 1.0,
+      "validation_recall": 1.0
+    },
+    {
+      "accuracy": 1.0,
+      "auc_pr": 1.0,
+      "auc_roc": 1.0,
+      "class_0": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "class_1": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "confusion_matrix": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "model": "random_forest_200_d10",
+      "threshold": 0.06,
+      "validation_f1": 1.0,
+      "validation_precision": 1.0,
+      "validation_recall": 1.0
+    },
+    {
+      "accuracy": 1.0,
+      "auc_pr": 1.0,
+      "auc_roc": 1.0,
+      "class_0": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "class_1": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "confusion_matrix": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "model": "gbt_40_d5",
+      "threshold": 0.03,
+      "validation_f1": 1.0,
+      "validation_precision": 1.0,
+      "validation_recall": 1.0
+    },
+    {
+      "accuracy": 1.0,
+      "auc_pr": 1.0,
+      "auc_roc": 1.0,
+      "class_0": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "class_1": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "confusion_matrix": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "model": "gbt_60_d4",
+      "threshold": 0.04,
+      "validation_f1": 1.0,
+      "validation_precision": 1.0,
+      "validation_recall": 1.0
+    },
+    {
+      "accuracy": 1.0,
+      "auc_pr": 1.0,
+      "auc_roc": 1.0,
+      "class_0": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "class_1": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "confusion_matrix": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "model": "logistic_l2_001",
+      "threshold": 0.02,
+      "validation_f1": 1.0,
+      "validation_precision": 1.0,
+      "validation_recall": 1.0
+    },
+    {
+      "accuracy": 1.0,
+      "auc_pr": 1.0,
+      "auc_roc": 1.0,
+      "class_0": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "class_1": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "confusion_matrix": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "model": "logistic_l1_001",
+      "threshold": 0.03,
+      "validation_f1": 1.0,
+      "validation_precision": 1.0,
+      "validation_recall": 1.0
+    },
+    {
+      "accuracy": 1.0,
+      "auc_pr": 1.0,
+      "auc_roc": 1.0,
+      "class_0": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "class_1": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "confusion_matrix": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "model": "decision_tree_d6",
+      "threshold": 0.01,
+      "validation_f1": 1.0,
+      "validation_precision": 1.0,
+      "validation_recall": 1.0
+    },
+    {
+      "accuracy": 1.0,
+      "auc_pr": 1.0,
+      "auc_roc": 1.0,
+      "class_0": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "class_1": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "confusion_matrix": [
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "model": "decision_tree_d10",
+      "threshold": 0.01,
+      "validation_f1": 1.0,
+      "validation_precision": 1.0,
+      "validation_recall": 1.0
+    }
+  ],
+  "features_exclude_id_vehicule": true,
+  "model_saved": true,
+  "new_model_path": "s3a://gold/models/risk_model_v2",
+  "old_model_preserved": "s3a://gold/models/risk_random_forest_v1",
+  "splits": {
+    "test": [
+      "2026-11-06",
+      "2026-11-07"
+    ],
+    "train": [
+      "2026-11-01",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04"
+    ],
+    "validation": [
+      "2026-11-05"
+    ]
+  },
+  "target": "arret_grp starts on D+1",
+  "test": {
+    "accuracy": 0.5,
+    "auc_pr": 0.6494047619047619,
+    "auc_roc": 0.8541666666666666,
+    "class_0": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333
+    },
+    "class_1": {
+      "f1": 0.5,
+      "precision": 0.3333333333333333,
+      "recall": 1.0
+    },
+    "confusion_matrix": [
+      [
+        4,
+        8
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "model": "random_forest_100_d8",
+    "threshold": 0.07
+  }
+}

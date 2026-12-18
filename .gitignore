@@ -1,0 +1,16 @@
+﻿# Environnement virtuel Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Fichiers de test générés localement
+test.jsonl
+test_verite.jsonl
+
+# Données Docker / MinIO si présentes
+DockerDesktopWSL/
+*.vhdx
+
+# Secrets / variables locales
+.env

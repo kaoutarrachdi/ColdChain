@@ -1,0 +1,10 @@
+apiVersion: 1
+providers:
+  - name: ColdChain
+    orgId: 1
+    folder: ColdChain
+    type: file
+    disableDeletion: true
+    editable: false
+    options:
+      path: /var/lib/grafana/dashboards

@@ -1,0 +1,27 @@
+==========================================================================
+CONTROLE QUALITE  Bronze -> Silver
+==========================================================================
+Bronze : 164586 lignes | illisibles/incomplets : 0 | doublons (msg_id) : 3307 (2.0 %)
+         valeurs aberrantes : 816 (0.5 %)
+Silver : 160463 lignes
+--------------------------------------------------------------------------
+[PASS] Cles (id_vehicule, ts) uniques : 160463 cles distinctes pour 160463 lignes
+[PASS] Aucun doublon de msg_id en Silver : 160463 msg_id distincts
+[PASS] Aucune temperature aberrante en Silver (hors [-40, 60]) : 0
+[PASS] Aucun null dans id_vehicule / ts / temperature / type_produit : 0
+[PASS] t_min / t_max coherents avec type_produit : 0 erreur(s)
+[PASS] hors_plage coherent avec temperature / t_min / t_max : 0 erreur(s)
+[PASS] Reconciliation : Bronze valide - doublons - aberrantes = 160463 = lignes Silver
+--------------------------------------------------------------------------
+Resume par vehicule :
+  V001 frais   mesures=20060  T moy=2.43    min=1.71    max=3.8     hors plage=0.0 %  porte ouverte=1.3 %  groupe a l'arret=0.0 %
+  V002 surgele mesures=20053  T moy=-19.75  min=-20.99  max=-14.95  hors plage=4.3 %  porte ouverte=5.4 %  groupe a l'arret=0.0 %
+  V003 frais   mesures=20060  T moy=2.58    min=1.79    max=6.88    hors plage=4.4 %  porte ouverte=1.3 %  groupe a l'arret=7.9 %
+  V004 surgele mesures=20042  T moy=-19.32  min=-20.96  max=-4.8    hors plage=7.4 %  porte ouverte=1.1 %  groupe a l'arret=6.9 %
+  V005 frais   mesures=20071  T moy=2.42    min=1.63    max=3.93    hors plage=0.0 %  porte ouverte=1.2 %  groupe a l'arret=0.0 %
+  V006 surgele mesures=20049  T moy=-19.79  min=-21.03  max=-14.93  hors plage=3.7 %  porte ouverte=4.6 %  groupe a l'arret=0.0 %
+  V007 frais   mesures=20056  T moy=2.55    min=1.7     max=6.37    hors plage=3.2 %  porte ouverte=1.3 %  groupe a l'arret=6.7 %
+  V008 surgele mesures=20072  T moy=-19.21  min=-21.01  max=-4.85   hors plage=8.5 %  porte ouverte=1.1 %  groupe a l'arret=7.5 %
+--------------------------------------------------------------------------
+Partitions date= : Bronze [datetime.date(2026, 11, 1), datetime.date(2026, 11, 2), datetime.date(2026, 11, 3), datetime.date(2026, 11, 4), datetime.date(2026, 11, 5), datetime.date(2026, 11, 6), datetime.date(2026, 11, 7)] | Silver [datetime.date(2026, 11, 1), datetime.date(2026, 11, 2), datetime.date(2026, 11, 3), datetime.date(2026, 11, 4), datetime.date(2026, 11, 5), datetime.date(2026, 11, 6), datetime.date(2026, 11, 7)]
+==========================================================================

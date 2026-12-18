@@ -1,0 +1,303 @@
+name: coldchain
+x-spark-deps: &x-spark-deps
+  minio:
+    condition: service_healthy
+  minio-init:
+    condition: service_completed_successfully
+
+x-kafka-spark-deps: &x-kafka-spark-deps
+  kafka:
+    condition: service_healthy
+  kafka-init:
+    condition: service_completed_successfully
+  minio:
+    condition: service_healthy
+  minio-init:
+    condition: service_completed_successfully
+
+# A utiliser AVEC le fichier d'ingestion :
+#   docker compose -f docker-compose.ingestion.yml -f docker-compose.spark.yml up spark-bronze
+services:
+  spark-bronze:
+    profiles: ["jobs"]
+    image: apache/spark:3.5.1
+    depends_on:
+      kafka: {condition: service_healthy}
+      kafka-init: {condition: service_completed_successfully}
+      minio: {condition: service_healthy}
+      minio-init: {condition: service_completed_successfully}
+    volumes: ["./jobs:/opt/jobs"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - local[2]
+      - --conf
+      - spark.jars.ivy=/tmp/ivy
+      - --packages
+      - org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1,org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262
+      - /opt/jobs/bronze_ingest.py
+
+  spark-silver:
+    profiles: ["jobs"]
+    image: apache/spark:3.5.1
+    user: root
+    depends_on: *x-spark-deps
+    volumes: ["./jobs:/opt/jobs", "ivy_shared:/tmp/ivy"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - local[2]
+      - --conf
+      - spark.jars.ivy=/tmp/ivy
+      - --packages
+      - org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262,org.apache.hudi:hudi-spark3.5-bundle_2.12:0.15.0
+      - /opt/jobs/silver_ingest.py
+
+  spark-demo:
+    profiles: ["jobs"]
+    image: apache/spark:3.5.1
+    user: root
+    depends_on: *x-spark-deps
+    volumes: ["./jobs:/opt/jobs", "ivy_shared:/tmp/ivy"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - local[2]
+      - --conf
+      - spark.jars.ivy=/tmp/ivy
+      - --packages
+      - org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262,org.apache.hudi:hudi-spark3.5-bundle_2.12:0.15.0
+      - /opt/jobs/demo_incremental_timetravel.py
+
+  spark-validate:
+    profiles: ["jobs"]
+    image: apache/spark:3.5.1
+    user: root
+    depends_on: *x-spark-deps
+    volumes: ["./jobs:/opt/jobs", "${TRUTH_FILE:-./verite_terrain.jsonl}:/opt/data/verite_terrain.jsonl:ro", "ivy_shared:/tmp/ivy"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - local[2]
+      - --conf
+      - spark.jars.ivy=/tmp/ivy
+      - --packages
+      - org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262,org.apache.hudi:hudi-spark3.5-bundle_2.12:0.15.0
+      - /opt/jobs/validate_pannes.py
+
+  spark-controle:
+    profiles: ["jobs"]
+    image: apache/spark:3.5.1
+    user: root
+    depends_on: *x-spark-deps
+    volumes: ["./jobs:/opt/jobs", "ivy_shared:/tmp/ivy"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - local[2]
+      - --conf
+      - spark.jars.ivy=/tmp/ivy
+      - --packages
+      - org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262,org.apache.hudi:hudi-spark3.5-bundle_2.12:0.15.0
+      - /opt/jobs/controle_qualite.py
+
+  spark-student2-incidents:
+    profiles: ["jobs"]
+    image: apache/spark:3.5.1
+    user: root
+    depends_on:
+      kafka: {condition: service_healthy}
+      kafka-init: {condition: service_completed_successfully}
+      minio: {condition: service_healthy}
+      minio-init: {condition: service_completed_successfully}
+    volumes: ["./jobs:/opt/jobs", "ivy_shared:/tmp/ivy"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+      INCIDENT_AVAILABLE_NOW: ${INCIDENT_AVAILABLE_NOW:-1}
+      TEMP_INCIDENT_MINUTES: ${TEMP_INCIDENT_MINUTES:-5}
+      DOOR_INCIDENT_MINUTES: ${DOOR_INCIDENT_MINUTES:-10}
+      GRP_INCIDENT_MINUTES: ${GRP_INCIDENT_MINUTES:-10}
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - local[2]
+      - --conf
+      - spark.jars.ivy=/tmp/ivy
+      - --packages
+      - org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.1,org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262,org.apache.hudi:hudi-spark3.5-bundle_2.12:0.15.0
+      - /opt/jobs/student_2/streaming/incident_detection.py
+
+  spark-student2-validate-stream:
+    profiles: ["jobs"]
+    image: apache/spark:3.5.1
+    user: root
+    depends_on: *x-spark-deps
+    volumes: ["./jobs:/opt/jobs", "./verite_historique.jsonl:/opt/data/verite_historique.jsonl:ro", "ivy_shared:/tmp/ivy"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+      TRUTH_FILE: /opt/data/verite_historique.jsonl
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - local[2]
+      - --conf
+      - spark.jars.ivy=/tmp/ivy
+      - --packages
+      - org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262,org.apache.hudi:hudi-spark3.5-bundle_2.12:0.15.0
+      - /opt/jobs/student_2/tests/validate_streaming.py
+
+  spark-student2-gold-incidents:
+    profiles: ["jobs"]
+    image: apache/spark:3.5.1
+    user: root
+    depends_on: *x-spark-deps
+    volumes: ["./jobs:/opt/jobs", "ivy_shared:/tmp/ivy"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - local[2]
+      - --conf
+      - spark.jars.ivy=/tmp/ivy
+      - --packages
+      - org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262,org.apache.hudi:hudi-spark3.5-bundle_2.12:0.15.0
+      - /opt/jobs/student_2/gold/gold_incidents_trajet.py
+
+  spark-student2-gold-kpi:
+    profiles: ["jobs"]
+    image: apache/spark:3.5.1
+    user: root
+    depends_on: *x-spark-deps
+    volumes: ["./jobs:/opt/jobs", "ivy_shared:/tmp/ivy"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - local[2]
+      - --conf
+      - spark.jars.ivy=/tmp/ivy
+      - --packages
+      - org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262,org.apache.hudi:hudi-spark3.5-bundle_2.12:0.15.0
+      - /opt/jobs/student_2/gold/gold_kpi_quotidien.py
+
+  spark-student2-ml:
+    profiles: ["jobs"]
+    image: apache/spark:3.5.1
+    user: root
+    depends_on: *x-spark-deps
+    volumes: ["./jobs:/opt/jobs", "ivy_shared:/tmp/ivy"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+      MODEL_PATH: ${MODEL_PATH:-s3a://gold/models/risk_model_v2}
+      MODEL_VERSION: ${MODEL_VERSION:-risk_model_v2}
+      DEMO: ${DEMO:-1}
+    command:
+      - /bin/bash
+      - -c
+      - "python3 -m pip install --quiet numpy && /opt/spark/bin/spark-submit --master local[2] --conf spark.jars.ivy=/tmp/ivy --packages org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262,org.apache.hudi:hudi-spark3.5-bundle_2.12:0.15.0 /opt/jobs/student_2/ml/train_model_optimized.py > /opt/jobs/ml_job.log 2>&1; exit $?"
+
+  spark-student2-audit-hudi:
+    profiles: ["jobs"]
+    image: apache/spark:3.5.1
+    user: root
+    depends_on: *x-spark-deps
+    volumes: ["./jobs:/opt/jobs", "ivy_shared:/tmp/ivy"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - local[2]
+      - --conf
+      - spark.jars.ivy=/tmp/ivy
+      - --packages
+      - org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262,org.apache.hudi:hudi-spark3.5-bundle_2.12:0.15.0
+      - /opt/jobs/student_2/tests/audit_hudi.py
+
+  spark-student2-audit-ml:
+    profiles: ["jobs"]
+    image: apache/spark:3.5.1
+    user: root
+    depends_on: *x-spark-deps
+    volumes: ["./jobs:/opt/jobs", "ivy_shared:/tmp/ivy"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - local[2]
+      - --conf
+      - spark.jars.ivy=/tmp/ivy
+      - --packages
+      - org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262,org.apache.hudi:hudi-spark3.5-bundle_2.12:0.15.0
+      - /opt/jobs/student_2/tests/audit_ml.py
+
+  spark-student2-audit-integration:
+    profiles: ["jobs"]
+    image: apache/spark:3.5.1
+    user: root
+    depends_on: *x-spark-deps
+    volumes: ["./jobs:/opt/jobs", "ivy_shared:/tmp/ivy"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+    command:
+      - /opt/spark/bin/spark-submit
+      - --master
+      - local[2]
+      - --conf
+      - spark.jars.ivy=/tmp/ivy
+      - --packages
+      - org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262,org.apache.hudi:hudi-spark3.5-bundle_2.12:0.15.0
+      - /opt/jobs/student_2/tests/audit_integration.py
+
+  spark-student2-predict:
+    profiles: ["jobs"]
+    image: apache/spark:3.5.1
+    user: root
+    depends_on:
+      spark-student2-ml:
+        condition: service_completed_successfully
+      minio:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    volumes: ["./jobs:/opt/jobs", "ivy_shared:/tmp/ivy"]
+    environment:
+      DEMO: ${DEMO:-1}
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-minioadmin}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-minioadmin123}
+      MODEL_PATH: ${MODEL_PATH:-s3a://gold/models/risk_model_v2}
+      MODEL_VERSION: ${MODEL_VERSION:-risk_model_v2}
+      MODEL_THRESHOLD: ${MODEL_THRESHOLD:-0.5}
+    command:
+      - /bin/bash
+      - -c
+      - "python3 -m pip install --quiet numpy && /opt/spark/bin/spark-submit --master local[2] --conf spark.jars.ivy=/tmp/ivy --packages org.apache.hadoop:hadoop-aws:3.3.4,com.amazonaws:aws-java-sdk-bundle:1.12.262,org.apache.hudi:hudi-spark3.5-bundle_2.12:0.15.0 /opt/jobs/student_2/ml/predict_risk.py"
+
+volumes:
+  ivy_shared:

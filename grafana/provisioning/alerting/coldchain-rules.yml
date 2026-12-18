@@ -1,0 +1,197 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: coldchain-operational
+    folder: ColdChain
+    interval: 1m
+    rules:
+      - uid: coldchain-temp-out-of-range
+        title: Température hors plage
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: coldchain-postgres
+            model:
+              datasource: { type: postgres, uid: coldchain-postgres }
+              editorMode: code
+              format: time_series
+              rawQuery: true
+              rawSql: "SELECT NOW() AS time, COUNT(*)::double precision AS value FROM gold_incidents WHERE type_incident = 'temperature_hors_plage' AND statut = 'OUVERT'"
+              refId: A
+              sql: { columns: [], groupBy: [], limit: 50 }
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              datasource: { type: __expr__, uid: __expr__ }
+              expression: A
+              reducer: last
+              refId: B
+              type: reduce
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              datasource: { type: __expr__, uid: __expr__ }
+              expression: B
+              refId: C
+              type: threshold
+              conditions:
+                - evaluator: { params: [0], type: gt }
+                  operator: { type: and }
+                  query: { params: [C] }
+                  reducer: { type: last }
+                  type: query
+        noDataState: OK
+        execErrState: Error
+        for: 0s
+        annotations:
+          summary: Un incident thermique persistant est actuellement ouvert dans Gold.
+        labels: { severity: warning, domain: coldchain }
+
+      - uid: coldchain-door-open
+        title: Porte ouverte prolongée
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: coldchain-postgres
+            model:
+              datasource: { type: postgres, uid: coldchain-postgres }
+              editorMode: code
+              format: time_series
+              rawQuery: true
+              rawSql: "SELECT NOW() AS time, COUNT(*)::double precision AS value FROM gold_incidents WHERE type_incident = 'porte_ouverte' AND statut = 'OUVERT'"
+              refId: A
+              sql: { columns: [], groupBy: [], limit: 50 }
+          - refId: B
+            datasourceUid: __expr__
+            model: { datasource: { type: __expr__, uid: __expr__ }, expression: A, reducer: last, refId: B, type: reduce }
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              datasource: { type: __expr__, uid: __expr__ }
+              expression: B
+              refId: C
+              type: threshold
+              conditions:
+                - evaluator: { params: [0], type: gt }
+                  operator: { type: and }
+                  query: { params: [C] }
+                  reducer: { type: last }
+                  type: query
+        noDataState: OK
+        execErrState: Error
+        for: 0s
+        annotations: { summary: Une porte est toujours ouverte dans la fenêtre récente de mesures. }
+        labels: { severity: warning, domain: coldchain }
+
+      - uid: coldchain-refrigeration-stop
+        title: Groupe frigorifique arrêté
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: coldchain-postgres
+            model:
+              datasource: { type: postgres, uid: coldchain-postgres }
+              editorMode: code
+              format: time_series
+              rawQuery: true
+              rawSql: "SELECT NOW() AS time, COUNT(*)::double precision AS value FROM gold_incidents WHERE type_incident = 'arret_grp' AND statut = 'OUVERT'"
+              refId: A
+              sql: { columns: [], groupBy: [], limit: 50 }
+          - refId: B
+            datasourceUid: __expr__
+            model: { datasource: { type: __expr__, uid: __expr__ }, expression: A, reducer: last, refId: B, type: reduce }
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              datasource: { type: __expr__, uid: __expr__ }
+              expression: B
+              refId: C
+              type: threshold
+              conditions:
+                - evaluator: { params: [0], type: gt }
+                  operator: { type: and }
+                  query: { params: [C] }
+                  reducer: { type: last }
+                  type: query
+        noDataState: OK
+        execErrState: Error
+        for: 0s
+        annotations: { summary: Le groupe froid est signalé à l'arrêt dans les mesures récentes. }
+        labels: { severity: critical, domain: coldchain }
+
+      - uid: coldchain-high-risk
+        title: Risque de panne élevé
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 86400, to: 0 }
+            datasourceUid: coldchain-postgres
+            model:
+              datasource: { type: postgres, uid: coldchain-postgres }
+              editorMode: code
+              format: time_series
+              rawQuery: true
+              rawSql: "SELECT NOW() AS time, COUNT(*)::double precision AS value FROM gold_risk WHERE niveau_risque = 'ELEVE' AND date_prediction >= CURRENT_DATE - 1"
+              refId: A
+              sql: { columns: [], groupBy: [], limit: 50 }
+          - refId: B
+            datasourceUid: __expr__
+            model: { datasource: { type: __expr__, uid: __expr__ }, expression: A, reducer: last, refId: B, type: reduce }
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              datasource: { type: __expr__, uid: __expr__ }
+              expression: B
+              refId: C
+              type: threshold
+              conditions:
+                - evaluator: { params: [0], type: gt }
+                  operator: { type: and }
+                  query: { params: [C] }
+                  reducer: { type: last }
+                  type: query
+        noDataState: OK
+        execErrState: Error
+        for: 0s
+        annotations: { summary: Au moins un véhicule est classé à risque élevé. }
+        labels: { severity: critical, domain: coldchain }
+
+      - uid: coldchain-no-data
+        title: Absence de données récentes
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 1800, to: 0 }
+            datasourceUid: coldchain-postgres
+            model:
+              datasource: { type: postgres, uid: coldchain-postgres }
+              editorMode: code
+              format: time_series
+              rawQuery: true
+              rawSql: "SELECT NOW() AS time, COALESCE(EXTRACT(EPOCH FROM (NOW() - MAX(ingest_ts))), 999999)::double precision AS value FROM silver_measurements"
+              refId: A
+              sql: { columns: [], groupBy: [], limit: 50 }
+          - refId: B
+            datasourceUid: __expr__
+            model: { datasource: { type: __expr__, uid: __expr__ }, expression: A, reducer: last, refId: B, type: reduce }
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              datasource: { type: __expr__, uid: __expr__ }
+              expression: B
+              refId: C
+              type: threshold
+              conditions:
+                - evaluator: { params: [900], type: gt }
+                  operator: { type: and }
+                  query: { params: [C] }
+                  reducer: { type: last }
+                  type: query
+        noDataState: Alerting
+        execErrState: Error
+        for: 0s
+        annotations: { summary: Aucune mesure n'a été publiée depuis 15 minutes. }
+        labels: { severity: critical, domain: coldchain }
