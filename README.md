@@ -188,6 +188,6 @@ docker compose up -d --wait
 - PostgreSQL de présentation : port hôte 5433; ses snapshots sont publiés depuis Hudi par `jobs/publish_dashboard.py`. Hudi demeure la source de vérité.
 - Les DAGs quotidiens et de backfill ont besoin des tables Silver/Gold et du modèle actif; le premier parcours de données doit être exécuté avant le scoring.
 - Airflow utilise le socket Docker pour lancer les conteneurs Spark. Cela donne à l'ordonnanceur des privilèges équivalents à Docker sur l'hôte : ne pas exposer Airflow ni cette configuration à un réseau non fiable.
-- Les connexions `coldchain_minio`, `coldchain_presentation` sont provisionnées par variables d'environnement Docker Compose. L'envoi de courriel reste ignoré (task skipped) tant que `AIRFLOW_CONN_COLDCHAIN_SMTP` et la variable Airflow `COLDCHAIN_REPORT_EMAIL` ne sont pas configurées.
+- Les connexions `coldchain_minio`, `coldchain_presentation` sont provisionnées par variables d'environnement Docker Compose. L'envoi de courriel reste ignoré (task skipped) tant que `AIRFLOW_CONN_COLDCHAIN_SMTP` et la variable Airflow `COLDCHAIN_REPORT_EMAIL` ne sont pas configuréese.
 
 Voir [docs/deployment.md](docs/deployment.md), [docs/airflow.md](docs/airflow.md), [docs/grafana.md](docs/grafana.md) et le dossier [reports/final_project_audit](reports/final_project_audit) pour les limites et preuves disponibles.
