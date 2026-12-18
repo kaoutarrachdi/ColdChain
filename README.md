@@ -12,7 +12,7 @@ simulator.py ─MQTT─► Mosquitto ─► mqtt_to_kafka.py ─► Kafka (tempe
                                        MinIO  s3a://silver/silver_mesures/ (Hudi Copy-on-Write)
 ```
 
-## 1. Prérequis
+## 1. Requirements
 - Docker Desktop lancé, Python 3.10+.
 - Dans le dossier du projet : `python -m venv .venv`, activer (`.venv\Scripts\activate` sous Windows), puis `pip install -r requirements.txt`.
 - **Activer le venv dans chaque nouveau terminal** qui lance un script Python.
