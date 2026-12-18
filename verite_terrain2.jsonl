@@ -1,0 +1,12 @@
+{"id_vehicule": "V004", "evenement": "derive", "phase": "debut", "ts": "2026-12-08T13:10:02Z"}
+{"id_vehicule": "V002", "evenement": "porte_longue", "phase": "debut", "ts": "2026-12-08T14:36:32Z"}
+{"id_vehicule": "V002", "evenement": "porte_longue", "phase": "fin", "ts": "2026-12-08T14:48:32Z"}
+{"id_vehicule": "V003", "evenement": "panne_groupe", "phase": "debut", "ts": "2026-12-08T15:46:32Z"}
+{"id_vehicule": "V004", "evenement": "derive", "phase": "fin", "ts": "2026-12-08T17:10:02Z"}
+{"id_vehicule": "V004", "evenement": "panne_groupe", "phase": "debut", "ts": "2026-12-08T17:10:02Z"}
+{"id_vehicule": "V003", "evenement": "panne_groupe", "phase": "fin", "ts": "2026-12-08T17:16:32Z"}
+{"id_vehicule": "V002", "evenement": "porte_longue", "phase": "debut", "ts": "2026-12-08T17:56:32Z"}
+{"id_vehicule": "V002", "evenement": "porte_longue", "phase": "fin", "ts": "2026-12-08T18:08:32Z"}
+{"id_vehicule": "V004", "evenement": "panne_groupe", "phase": "fin", "ts": "2026-12-08T18:10:02Z"}
+{"id_vehicule": "V005", "evenement": "panne_groupe", "phase": "fin", "ts": "2026-12-08T18:15:02Z"}
+
